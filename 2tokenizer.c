@@ -13,12 +13,14 @@ void HANNAH(char c[]){
 
 char* ZIHAN(char text[], int *out){
     int count = 0;
+// count how many new words start after space
     for(int i=0; text[i]!=0; i++){
         if(text[i] == ' ' && text[i+1] != ' '){
             count++;
         }
     }
     *out = count +1;
+// allocate memory for token pointers
     char** tokens = malloc(sizeof(char*) * (*out));
     tokens[0] = text;
     int idx = 1;
@@ -35,6 +37,7 @@ char* ZIHAN(char text[], int *out){
 void WANG(char *tokens, int count){
 }
 
+// load: read content from text file into allocated memory
 char* load(char* pfile);
 
 int main (){
@@ -55,6 +58,7 @@ int main (){
     return 0;
 }
 
+// load function implementation: open file and read text
 char* load(char* pfile){
     FILE* file = fopen(pfile,"r");
     if(file == 0){
