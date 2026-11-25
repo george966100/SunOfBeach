@@ -18,7 +18,8 @@ char** ZIHAN(char text[], int *out)
     *out = 0;
     int wordCount = 0;
     int wordStart = -1;
-
+    
+    // 1st loop: count total words
     for (int i = 0; text[i] != '\0'; i++)
     {
         if (isalpha((unsigned char)text[i]))
@@ -37,6 +38,7 @@ char** ZIHAN(char text[], int *out)
             }
         }
     }
+    // handle last word at end of string
     if (wordStart != -1)
     {
         wordCount++;
@@ -47,16 +49,19 @@ char** ZIHAN(char text[], int *out)
         *out = 0;
         return NULL;
     }
-
+    
+// allocate array for word pointers
     char** words = malloc(sizeof(char*) * wordCount);
     if (words == NULL)
     {
         *out = 0;
         return NULL;
     }
-
+    
     wordStart = -1;
     int idx = 0;
+    
+    // 2nd loop: extract and copy each word
     for (int i = 0; text[i] != '\0'; i++)
     {
         if (isalpha((unsigned char)text[i]))
@@ -121,6 +126,7 @@ void WANG(char** tokens, int count)
     free(tokens);
 }
 
+// load: read text content from file
 char* load(char* pfile)
 {
     FILE* file = fopen(pfile, "r");
