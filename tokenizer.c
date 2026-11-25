@@ -5,6 +5,7 @@
 
 void HANNAH(char c[]){
     int i = 0;
+// loop until end of string
     while(c[i] != 0){
         c[i] = tolower((unsigned char)c[i]);
         i++;
