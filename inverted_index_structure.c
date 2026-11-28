@@ -103,21 +103,33 @@ int getFrequency(const char *word, int docID)
     return indexTerms[position].frequency[docID];
 }
 
+void clearIndex(void)
+{
+    for (int i = 0; i < termCount; i++) {
+        indexTerms[i].word[0] = '\0';
+
+        for (int j = 0; j < MAX_DOC; j++) {
+            indexTerms[i].frequency[j] = 0;
+        }
+    }
+
+    termCount = 0;
+}
 
 // Simulte the incoming files
 int main(void)
 {
     int success = 1;
 
-    if (!addToIndex("apple", 100)) {
+    if (!addToIndex("apple", 1)) {
         success = 0;
     }
 
-    if (!addToIndex("banana", 100)) {
+    if (!addToIndex("banana", 1)) {
         success = 0;
     }
 
-    if (!addToIndex("apple", 100)) {
+    if (!addToIndex("apple", 2)) {
         success = 0;
     }
 
@@ -148,6 +160,13 @@ int main(void)
         printf("Some words could not be added.\n");
         return 1;
     }
+
+    printf("\nAfter clearing:\n");
+    clearIndex();
+    displayIndex();
+    printf("\nAdd apple again:\n");
+    addToIndex("apple", 1);
+    displayIndex();
 
     return 0;
 }
